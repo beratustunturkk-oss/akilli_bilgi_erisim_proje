@@ -55,7 +55,7 @@ node experiments/verify.js
 node experiments/length.js
 ```
 
-PowerShell'de wildcard genişletme sorunu yaşanırsa `node --test tests/engine.test.js tests/cranfield.test.js tests/weights.test.js` komutunu kullanın.
+PowerShell'de wildcard genişletme sorunu yaşanırsa `node --test tests/engine.test.js tests/cranfield.test.js tests/weights.test.js tests/metrics.test.js` komutunu kullanın.
 
 Python testi (Windows: `.\.venv\Scripts\python.exe`; macOS/Linux: `.venv/bin/python`):
 
@@ -82,4 +82,8 @@ Bu komutta python yerine yukarıdaki sanal ortam yürütülebilir dosyasını ku
 
 Ahmet Berat Üstüntürk • Ali Aşkın. Öğrenci numaraları öğretim elemanına sunulan teknik rapordadır. Proje 3.1. Son teslim: 30 Aralık 2026.
 
-Teknik raporun kaynakları: REPORT.md ve docs/cranfield/SOURCE.md. Kaynak kod ve rapor hazırlığında yapay zekâ desteği kullanılmıştır; ekip üyeleri kendi gerçek katkılarını doğrulamalıdır.
+Teknik raporun kaynakları: REPORT.md ve docs/cranfield/SOURCE.md. Kaynak kod ve rapor hazırlığında yapay zekâ desteği kullanılmıştır.
+
+## 7. Sorgu bazında analiz
+
+İlk sonucun altındaki “Bu skor nasıl hesaplandı?” bölümünde ortak terimlerin sorgu ve belge ağırlıklarını inceleyin. Deney panelindeki [Cranfield CSV](docs/cranfield/per-query.csv) dosyasında query sorgunun sıra numarasıdır. basic, ntc.ntc modelidir. norm L2 ayarını, tokens ilk on belgenin ortalama terim sayısını, ids sıralı belge kimliklerini gösterir. `node experiments/cranfield.js --save` hem CSV'yi hem de karşılaştırma tablosunu yeniden üretir.

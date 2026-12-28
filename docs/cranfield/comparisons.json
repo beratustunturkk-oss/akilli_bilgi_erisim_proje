@@ -1,0 +1,46 @@
+[
+  {
+    "mode": "ltc.ntc",
+    "other": "ltc.ntc",
+    "otherNorm": false,
+    "wins": 91,
+    "ties": 42,
+    "losses": 92,
+    "delta": 0.011418539514571259,
+    "tokensA": 146.05466666666663,
+    "tokensB": 238.66666666666669
+  },
+  {
+    "mode": "nnc.atc",
+    "other": "nnc.atc",
+    "otherNorm": false,
+    "wins": 94,
+    "ties": 39,
+    "losses": 92,
+    "delta": 0.03251932966602277,
+    "tokensA": 135.12755555555555,
+    "tokensB": 286.2053333333332
+  },
+  {
+    "mode": "basic",
+    "other": "basic",
+    "otherNorm": false,
+    "wins": 112,
+    "ties": 36,
+    "losses": 77,
+    "delta": 0.03629254850088183,
+    "tokensA": 161.74222222222218,
+    "tokensB": 251.52977777777775
+  },
+  {
+    "mode": "basic",
+    "other": "ltc.ntc",
+    "otherNorm": true,
+    "wins": 113,
+    "ties": 44,
+    "losses": 68,
+    "delta": 0.028585845161109732,
+    "tokensA": 161.74222222222218,
+    "tokensB": 146.05466666666663
+  }
+]

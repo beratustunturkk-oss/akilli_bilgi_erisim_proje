@@ -1,2 +1,19 @@
-const {Engine}=require('../docs/engine');const {corpus,topics}=require('../docs/data');const {benchmark}=require('../docs/benchmark');const fs=require('node:fs');
-const cases=topics.map(([category,words])=>({category,q:words.split(' ').slice(0,3).join(' ')}));const rows=benchmark(new Engine(corpus),cases);console.table(rows);if(process.argv.includes('--save'))fs.writeFileSync('experiments/results.json',JSON.stringify({documents:corpus.length,queries:cases,results:rows},null,2)+'\n');
+const { Engine } = require("../docs/engine");
+const { corpus, topics } = require("../docs/data");
+const { benchmark } = require("../docs/benchmark");
+const fs = require("node:fs");
+const cases = topics.map(([category, words]) => ({
+  category,
+  q: words.split(" ").slice(0, 3).join(" "),
+}));
+const rows = benchmark(new Engine(corpus), cases);
+console.table(rows);
+if (process.argv.includes("--save"))
+  fs.writeFileSync(
+    "experiments/results.json",
+    JSON.stringify(
+      { documents: corpus.length, queries: cases, results: rows },
+      null,
+      2,
+    ) + "\n",
+  );

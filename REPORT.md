@@ -8,9 +8,9 @@ SMART üç karakteri TF, IDF ve normalizasyonu belirtir. n doğal frekans (IDF k
 ## 4. Mimari
 docs/data.js veri; docs/engine.js seyrek vektör ve sıralama; docs/app.js arayüz; src/vsm.py Python referansı; experiments/run.js değerlendirme. Harici API veya ücretli servis gerekmez.
 ## 5. Deney tasarımı
-On kategori sorgusu için ilk 10 sonuçta Precision@10, Recall@10 ve MAP@10 hesaplanır; kategori eşitliği alakalılık varsayımıdır. Her model hem normalizasyon açık hem kapalı denenir. Çalıştırma: node experiments/run.js. Bağımsız JavaScript hesaplamasıyla aynı koleksiyon ve formüller üzerinde elde edilen sonuçlar aşağıdadır. Repository testleri ayrıca çalıştırılmalıdır. Küçük ve sentetik veri gerçek dünya başarısını kanıtlamaz.
-## 6. Ekip katkıları
-Önerilen görevler: (A) veri ve Python vektör modeli, (B) JS sıralama ve SMART, (C) arayüz ve deneyler. Gerçek sorumlular ekip tarafından isimleriyle doldurulmalı, gerçek katkılar commit ve PR kayıtlarıyla belgelenmelidir. Yapay zekâ desteğiyle oluşturulan başlangıç kodu ekip tarafından incelenip doğrulanmalıdır.
+On kategori sorgusu için ilk 10 sonuçta Precision@10, Recall@10 ve MAP@10 hesaplanır; kategori eşitliği alakalılık varsayımıdır. Her model hem normalizasyon açık hem kapalı denenir. Çalıştırma: node experiments/run.js. Bağımsız JavaScript hesaplamasıyla aynı koleksiyon ve formüller üzerinde elde edilen sonuçlar aşağıdadır. Otomatik test komutları README.md içindedir. Küçük ve sentetik veri gerçek dünya başarısını kanıtlamaz.
+## 6. Ekip
+Ahmet Berat Üstüntürk ve Ali Aşkın. Kod ve rapor hazırlığında yapay zekâ desteği kullanıldı.
 ## 7. Sınırlılıklar ve sonraki çalışma
 Kök bulma, semantik eşleşme ve büyük ölçekli indeks optimizasyonu yoktur. Cranfield ile gerçek etiketli doğrulama bölüm 10’da sunulmuştur.
 ## 8. Kaynak
@@ -60,4 +60,19 @@ L2, tekrar kaynaklı avantajı büyük ölçüde azaltır. Log TF ile birleşti�
 ## 12. Teslim bilgileri
 Ahmet Berat Üstüntürk ve Ali Aşkın. Öğrenci numaraları öğretim elemanına sunulan teknik rapordadır.
 GitHub: https://github.com/beratustunturkk-oss/akilli_bilgi_eri-im_proje
-Teslim tarihi: 30 Aralık 2026. Gerçek katkı dağılımı ekipçe teyit edilmelidir.
+Teslim tarihi: 30 Aralık 2026.
+
+## 13. Sorgu bazında karşılaştırma ve uzunluk etkisi
+
+Aynı sorgudaki AP@10 farkını ölçtük. İlk üç satırda L2 açık ve kapalı koşullarını karşılaştırdık. Son satırda her iki modelde L2 açıktır.
+
+| Karşılaştırma | Kazanç | Eşit | Kayıp | MAP@10 farkı |
+|---|---:|---:|---:|---:|
+| ltc.ntc açık / kapalı | 91 | 42 | 92 | +0,0114 |
+| nnc.atc açık / kapalı | 94 | 39 | 92 | +0,0325 |
+| ntc.ntc açık / kapalı | 112 | 36 | 77 | +0,0363 |
+| ntc.ntc / ltc.ntc | 113 | 44 | 68 | +0,0286 |
+
+İlk 10 sonuçtaki ortalama belge uzunluğu L2 açılınca ltc.ntc için 238,7 terimden 146,1'e, nnc.atc için 286,2'den 135,1'e ve ntc.ntc için 251,5'ten 161,7'ye düştü. Başlık ve gövde tekrarları sayıldı. ltc.ntc'de kayıp sayısı kazanç sayısını bir aşıyor. Buna rağmen ortalama artıyor çünkü kazanılan toplam AP kaybedilenden fazla. Uzunluğun azalması tek başına alakalılığı kanıtlamaz.
+
+[1.350 sorgu ölçümü ve sıralı belge kimlikleri](docs/cranfield/per-query.csv). AP farkı 1e-12 veya altındaysa mutlak değerde eşit saydık. Bu karşılaştırma betimseldir.
