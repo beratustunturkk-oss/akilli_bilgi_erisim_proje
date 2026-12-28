@@ -1,6 +1,6 @@
 # AkademikSearch — VSM ve TF-IDF Arama Motoru
 
-Akıllı Bilgi Erişim Sistemleri ve Metin Analitiği • Proje 3.1
+Akıllı Bilgi Erişim Sistemleri ve Metin Analitiği •
 
 Seyrek vektör uzayı modeli, TF-IDF, SMART (ltc.ntc, nnc.atc ve ntc.ntc) ve kosinüs benzerliğiyle sıralı arama. Türkçe demo ve Cranfield İngilizce benchmark koleksiyonu ayrı ayrı kullanılabilir.
 
@@ -80,9 +80,9 @@ Bu komutta python yerine yukarıdaki sanal ortam yürütülebilir dosyasını ku
 
 ## 6. Ekip ve teslim
 
-Ahmet Berat Üstüntürk • Ali Aşkın. Öğrenci numaraları öğretim elemanına sunulan teknik rapordadır. Proje 3.1. Son teslim: 30 Aralık 2026.
+Ahmet Berat Üstüntürk 220901611 • Ali Aşkın 220911841.
 
-Teknik raporun kaynakları: REPORT.md ve docs/cranfield/SOURCE.md. Kaynak kod ve rapor hazırlığında yapay zekâ desteği kullanılmıştır.
+Teknik raporun kaynakları: REPORT.md ve docs/cranfield/SOURCE.md.
 
 ## 7. Sorgu bazında analiz
 
