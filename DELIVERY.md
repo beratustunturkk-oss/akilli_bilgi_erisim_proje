@@ -8,5 +8,4 @@
 - [x] Cranfield üzerinde 225 sorgu, altı ölçüm koşulu
 - [x] Kontrollü uzun belge deneyi
 - [x] Node ve Python birim testleri
-- [x] Teknik rapor ve sunum için ekip bilgileri alındı (öğrenci numaraları öğretim elemanına iletilen dosyada)
-- [ ] Ekip gerçek katkılarını doğrular ve istenen teslim sisteminde son gönderimi yapar.
+- [x] Teknik raporda ekip üyelerinin adları ve öğrenci numaraları

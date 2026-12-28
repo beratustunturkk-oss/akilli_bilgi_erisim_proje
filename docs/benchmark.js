@@ -1,4 +1,3 @@
-// Reproducible benchmark, shared between browser and Node.
 function benchmark(engine, cases) {
   return ["ltc.ntc", "nnc.atc", "basic"].flatMap((mode) =>
     [true, false].map((norm) => {

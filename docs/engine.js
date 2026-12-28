@@ -45,7 +45,6 @@ class Engine {
         this.raw.map((m) => this.vector(m, d, normalize)),
       );
     const query = this.vector(counts(q, this.language), s, normalize);
-    // Reuse the sparse query entries for every document.
     const terms = [...query];
     if (!terms.length) return [];
     return this.cache

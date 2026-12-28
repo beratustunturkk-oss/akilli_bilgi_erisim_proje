@@ -1,5 +1,3 @@
-// Controlled comparison: identical query words repeated in a longer document,
-// plus off-topic words. Compare ranks within each model and L2 setting.
 const { Engine } = require("../docs/engine");
 const engine = new Engine([
   { id: "1", title: "A", text: "robot sensör" },

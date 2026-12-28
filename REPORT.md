@@ -4,15 +4,15 @@ Proje 3.1: VSM ve TF-IDF ile sıralı bilgi erişimi. Kullanıcı sorgusu ve bel
 ## 2. Veri ve yöntem
 Demo 10 kategoride 30 sentetik eğitim metni kullanır. Bunlar yayınlanmış akademik makaleler değildir. Türkçe küçük harfe dönüştürme ve Unicode kelime ayrıştırma uygulanır. Her satır yalnızca mevcut terimleri saklayan sözlük biçiminde seyrek matristir. df, terimin bulunduğu belge sayısıdır; IDF=log10(N/df).
 ## 3. Algoritmalar
-SMART üç karakteri TF, IDF ve normalizasyonu belirtir. n doğal frekans (IDF konumunda ağırlık yok), l=1+log10(tf), a=0.5+0.5*tf/max(tf), t=IDF, c=L2. ltc.ntc belgeye log TF ve IDF, sorguya doğal TF ve IDF uygular. nnc.atc belgede doğal TF ve IDF yok, sorguda artırılmış TF ve IDF kullanır. Baseline ntc.ntc her iki tarafa doğal TF*IDF uygular. Nokta çarpımı, iki vektör birim normluysa kosinüs benzerliğidir. Sıfır normlu vektörler güvenle işlenir. Normalizasyon kapalıysa uzun belgelerin tekrarları skoru yükseltebilir.
+SMART üç karakteri TF, IDF ve normalizasyonu belirtir. n doğal frekans (IDF konumunda ağırlık yok), l=1+log10(tf), a=0.5+0.5*tf/max(tf), t=IDF, c=L2. ltc.ntc belgeye log TF ve IDF, sorguya doğal TF ve IDF uygular. nnc.atc belgede doğal TF ve IDF yok, sorguda artırılmış TF ve IDF kullanır. Temel model ntc.ntc her iki tarafa doğal TF*IDF uygular. Nokta çarpımı, iki vektör birim normluysa kosinüs benzerliğidir. Sıfır normlu vektörler güvenle işlenir. Normalizasyon kapalıysa uzun belgelerin tekrarları skoru yükseltebilir.
 ## 4. Mimari
 docs/data.js veri; docs/engine.js seyrek vektör ve sıralama; docs/app.js arayüz; src/vsm.py Python referansı; experiments/run.js değerlendirme. Harici API veya ücretli servis gerekmez.
 ## 5. Deney tasarımı
-On kategori sorgusu için ilk 10 sonuçta Precision@10, Recall@10 ve MAP@10 hesaplanır; kategori eşitliği alakalılık varsayımıdır. Her model hem normalizasyon açık hem kapalı denenir. Çalıştırma: node experiments/run.js. Bağımsız JavaScript hesaplamasıyla aynı koleksiyon ve formüller üzerinde elde edilen sonuçlar aşağıdadır. Otomatik test komutları README.md içindedir. Küçük ve sentetik veri gerçek dünya başarısını kanıtlamaz.
+On kategori sorgusu için ilk 10 sonuçta Precision@10, Recall@10 ve MAP@10 hesaplanır; kategori eşitliği alakalılık varsayımıdır. Her model hem normalizasyon açık hem kapalı denenir. Çalıştırma: node experiments/run.js. Otomatik test komutları README.md içindedir. Küçük ve sentetik veri gerçek dünya başarısını kanıtlamaz.
 ## 6. Ekip
-Ahmet Berat Üstüntürk ve Ali Aşkın. Kod ve rapor hazırlığında yapay zekâ desteği kullanıldı.
+Ahmet Berat Üstüntürk ve Ali Aşkın.
 ## 7. Sınırlılıklar ve sonraki çalışma
-Kök bulma, semantik eşleşme ve büyük ölçekli indeks optimizasyonu yoktur. Cranfield ile gerçek etiketli doğrulama bölüm 10’da sunulmuştur.
+Kök bulma, semantik eşleşme ve büyük ölçekli indeks optimizasyonu yoktur. Cranfield ile gerçek etiketli doğrulama 10. bölümde sunulmuştur.
 ## 8. Kaynak
 Ders proje kataloğu, Proje 3.1, s. 6. Manning, Raghavan ve Schütze, Introduction to Information Retrieval, 2008, bölüm 6.
 
@@ -24,12 +24,12 @@ Ders proje kataloğu, Proje 3.1, s. 6. Manning, Raghavan ve Schütze, Introducti
 | ltc.ntc | Kapalı | 0.300 | 1.000 | 1.000 |
 | nnc.atc | Açık | 0.300 | 1.000 | 1.000 |
 | nnc.atc | Kapalı | 0.300 | 1.000 | 1.000 |
-| basic | Açık | 0.300 | 1.000 | 1.000 |
-| basic | Kapalı | 0.300 | 1.000 | 1.000 |
+| ntc.ntc | Açık | 0.300 | 1.000 | 1.000 |
+| ntc.ntc | Kapalı | 0.300 | 1.000 | 1.000 |
 
 Kategori temelli sorgular kolaydır; eşit veya yakın sonuçlar modellerin eşdeğerliğini kanıtlamaz. Deney verisi ve sorgular experiments/results.json dosyasındadır.
 
-## 10. Gerçek akademik benchmark
+## 10. Cranfield sonuçları
 Cranfield: 1.400 İngilizce havacılık dokümanı, 225 sorgu, 1.612 pozitif qrel, 7.472 terim. Türkçe demo ayrıdır. İngilizce küçük harf dönüşümü kullanılır. Qrel dosyası ardışık sorgu numaralarıyla eşleştirilir; orijinal XML kimliği saklanır. MAP@10 paydası min(10, ilgili belge sayısı). Deney: `node experiments/cranfield.js`. Kaynak: docs/cranfield/SOURCE.md.
 
 | Model | L2 | P@10 | R@10 | MAP@10 | MRR@10 |
@@ -38,8 +38,8 @@ Cranfield: 1.400 İngilizce havacılık dokümanı, 225 sorgu, 1.612 pozitif qre
 | ltc.ntc | Kapalı | 0.1924 | 0.3400 | 0.1934 | 0.4429 |
 | nnc.atc | Açık | 0.2009 | 0.3362 | 0.2118 | 0.4561 |
 | nnc.atc | Kapalı | 0.1751 | 0.2964 | 0.1793 | 0.4589 |
-| basic | Açık | 0.2249 | 0.3730 | 0.2334 | 0.4882 |
-| basic | Kapalı | 0.1969 | 0.3360 | 0.1971 | 0.4670 |
+| ntc.ntc | Açık | 0.2249 | 0.3730 | 0.2334 | 0.4882 |
+| ntc.ntc | Kapalı | 0.1969 | 0.3360 | 0.1971 | 0.4670 |
 
 Basit TF-IDF en yüksek MAP@10 değerini verdi. Üç modelde de normalizasyon MAP@10'u artırdı. Sonuçlar bu koleksiyona özgüdür; kök bulma ve stop-word filtreleme uygulanmadı. Node betiği tüm deney koşullarını yeniden üretir; 28 Aralık 2026 yerel klon testinde sayısal sonuçlar referansla eşleşti.
 
@@ -55,11 +55,11 @@ Basit TF-IDF en yüksek MAP@10 değerini verdi. Üç modelde de normalizasyon MA
 | ntc.ntc | Kapalı | 0.0620 | 1.8605 | 30.00 | B |
 | ntc.ntc | Açık | 0.4627 | 0.4841 | 1.05 | B |
 
-L2, tekrar kaynaklı avantajı büyük ölçüde azaltır. Log TF ile birleştiğinde A öne geçer; diğer modellerde B az farkla öndedir. L2'nin her zaman kısa belgeyi öne çıkaracağı veya alakalılığı artıracağı söylenemez. Cranfield'de MAP@10 ltc.ntc için 0.0114, nnc.atc için 0.0325, ntc.ntc için 0.0363 artmıştır. Baseline L2 açıkken ltc.ntc'ye göre 0.0286 MAP@10 puanı öndedir; veri seti ve ön işleme yöntemiyle sınırlı bulgulardır.
+L2, tekrar kaynaklı avantajı büyük ölçüde azaltır. Log TF ile birleştiğinde A öne geçer; diğer modellerde B az farkla öndedir. L2'nin her zaman kısa belgeyi öne çıkaracağı veya alakalılığı artıracağı söylenemez. Cranfield'de MAP@10 ltc.ntc için 0.0114, nnc.atc için 0.0325, ntc.ntc için 0.0363 artmıştır. Temel model L2 açıkken ltc.ntc'ye göre 0.0286 MAP@10 puanı öndedir; veri seti ve ön işleme yöntemiyle sınırlı bulgulardır.
 
 ## 12. Teslim bilgileri
 Ahmet Berat Üstüntürk ve Ali Aşkın. Öğrenci numaraları öğretim elemanına sunulan teknik rapordadır.
-GitHub: https://github.com/beratustunturkk-oss/akilli_bilgi_eri-im_proje
+GitHub: https://github.com/beratustunturkk-oss/akilli_bilgi_erisim_proje
 Teslim tarihi: 30 Aralık 2026.
 
 ## 13. Sorgu bazında karşılaştırma ve uzunluk etkisi

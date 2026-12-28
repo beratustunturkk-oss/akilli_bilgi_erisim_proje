@@ -1,6 +1,6 @@
 # AkademikSearch — VSM ve TF-IDF Arama Motoru
 
-Akıllı Bilgi Erişim Sistemleri ve Metin Analitiği •
+Akıllı Bilgi Erişim Sistemleri ve Metin Analitiği
 
 Seyrek vektör uzayı modeli, TF-IDF, SMART (ltc.ntc, nnc.atc ve ntc.ntc) ve kosinüs benzerliğiyle sıralı arama. Türkçe demo ve Cranfield İngilizce benchmark koleksiyonu ayrı ayrı kullanılabilir.
 
@@ -14,8 +14,8 @@ Seyrek vektör uzayı modeli, TF-IDF, SMART (ltc.ntc, nnc.atc ve ntc.ntc) ve kos
 ## 2. İndirme ve kurulum
 
 ```bash
-git clone https://github.com/beratustunturkk-oss/akilli_bilgi_eri-im_proje.git
-cd akilli_bilgi_eri-im_proje
+git clone https://github.com/beratustunturkk-oss/akilli_bilgi_erisim_proje.git
+cd akilli_bilgi_erisim_proje
 ```
 
 Windows PowerShell:
@@ -63,7 +63,7 @@ Python testi (Windows: `.\.venv\Scripts\python.exe`; macOS/Linux: `.venv/bin/pyt
 python -m unittest discover -s tests
 ```
 
-Bu komutta python yerine yukarıdaki sanal ortam yürütülebilir dosyasını kullanabilirsiniz. Cranfield çalıştırması 225 sorgu × üç model × iki L2 koşulu ölçer. `--save` kaydedilmiş JSON'u yeniler; verify.js Git'teki referans değerlerle 1e-9 toleransta karşılaştırır. Türkçe demo sonuçları gerçek dünya performansının kanıtı değildir.
+Bu komutta python yerine yukarıdaki sanal ortam yürütülebilir dosyasını kullanabilirsiniz. Cranfield çalıştırması 225 sorgu × üç model × iki L2 koşulu ölçer. `--save` JSON ve CSV dosyalarını yeniler. `verify.js` Git'teki referans değerlerle 1e-9 toleransta karşılaştırır. Türkçe demo sonuçları gerçek dünya performansının kanıtı değildir.
 
 ## 5. Depo yapısı
 
@@ -82,7 +82,7 @@ Bu komutta python yerine yukarıdaki sanal ortam yürütülebilir dosyasını ku
 
 Ahmet Berat Üstüntürk 220901611 • Ali Aşkın 220911841.
 
-Teknik raporun kaynakları: REPORT.md ve docs/cranfield/SOURCE.md.
+[Teknik rapor](REPORT.md) · [Cranfield veri kaynağı](docs/cranfield/SOURCE.md)
 
 ## 7. Sorgu bazında analiz
 
