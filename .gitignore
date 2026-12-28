@@ -1,0 +1,30 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+# Node / builds
+node_modules/
+dist/
+build/
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Large generated data and models (small bundled benchmark remains tracked)
+data/raw/
+models/
+*.pkl
+*.pt
+*.onnx
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

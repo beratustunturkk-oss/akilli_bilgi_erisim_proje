@@ -12,7 +12,7 @@ On kategori sorgusu için ilk 10 sonuçta Precision@10, Recall@10 ve MAP@10 hesa
 ## 6. Ekip katkıları
 Önerilen görevler: (A) veri ve Python vektör modeli, (B) JS sıralama ve SMART, (C) arayüz ve deneyler. Gerçek sorumlular ekip tarafından isimleriyle doldurulmalı, gerçek katkılar commit ve PR kayıtlarıyla belgelenmelidir. Yapay zekâ desteğiyle oluşturulan başlangıç kodu ekip tarafından incelenip doğrulanmalıdır.
 ## 7. Sınırlılıklar ve sonraki çalışma
-Kök bulma, semantik eşleşme ve büyük ölçekli indeks optimizasyonu yoktur. Gerçek etiketli akademik koleksiyonla doğrulama önerilir.
+Kök bulma, semantik eşleşme ve büyük ölçekli indeks optimizasyonu yoktur. Cranfield ile gerçek etiketli doğrulama bölüm 10’da sunulmuştur.
 ## 8. Kaynak
 Ders proje kataloğu, Proje 3.1, s. 6. Manning, Raghavan ve Schütze, Introduction to Information Retrieval, 2008, bölüm 6.
 
@@ -41,4 +41,23 @@ Cranfield: 1.400 İngilizce havacılık dokümanı, 225 sorgu, 1.612 pozitif qre
 | basic | Açık | 0.2249 | 0.3730 | 0.2334 | 0.4882 |
 | basic | Kapalı | 0.1969 | 0.3360 | 0.1971 | 0.4670 |
 
-Basit TF-IDF en yüksek MAP@10 değerini verdi. Üç modelde de normalizasyon MAP@10'u artırdı. Sonuçlar bu koleksiyona özgüdür; kök bulma ve stop-word filtreleme uygulanmadı. Sonuç dosyası bağımsız hesaplama ile üretildi, Node betiği aynı yöntemi tekrarlar.
+Basit TF-IDF en yüksek MAP@10 değerini verdi. Üç modelde de normalizasyon MAP@10'u artırdı. Sonuçlar bu koleksiyona özgüdür; kök bulma ve stop-word filtreleme uygulanmadı. Node betiği tüm deney koşullarını yeniden üretir; 28 Aralık 2026 yerel klon testinde sayısal sonuçlar referansla eşleşti.
+
+## 11. Kontrollü uzun belge deneyi
+`node experiments/length.js` sorgusu robot sensör. A kısa belge; B sorgu terimlerini 30 kez ve ek bilgi terimlerini 20 kez tekrar eden uzun belge; C ilgisiz belge. A ve B başlık etiketleri de indekslenir.
+
+| SMART | L2 | A skoru | B skoru | B/A oranı | İlk |
+|---|---|---:|---:|---:|---|
+| ltc.ntc | Kapalı | 0.0620 | 0.1536 | 2.48 | B |
+| ltc.ntc | Açık | 0.4627 | 0.3550 | 0.77 | A |
+| nnc.atc | Kapalı | 0.3522 | 10.5655 | 30.00 | B |
+| nnc.atc | Açık | 0.8165 | 0.8319 | 1.02 | B |
+| ntc.ntc | Kapalı | 0.0620 | 1.8605 | 30.00 | B |
+| ntc.ntc | Açık | 0.4627 | 0.4841 | 1.05 | B |
+
+L2, tekrar kaynaklı avantajı büyük ölçüde azaltır. Log TF ile birleştiğinde A öne geçer; diğer modellerde B az farkla öndedir. L2'nin her zaman kısa belgeyi öne çıkaracağı veya alakalılığı artıracağı söylenemez. Cranfield'de MAP@10 ltc.ntc için 0.0114, nnc.atc için 0.0325, ntc.ntc için 0.0363 artmıştır. Baseline L2 açıkken ltc.ntc'ye göre 0.0286 MAP@10 puanı öndedir; veri seti ve ön işleme yöntemiyle sınırlı bulgulardır.
+
+## 12. Teslim bilgileri
+Ahmet Berat Üstüntürk ve Ali Aşkın. Öğrenci numaraları öğretim elemanına sunulan teknik rapordadır.
+GitHub: https://github.com/beratustunturkk-oss/akilli_bilgi_eri-im_proje
+Teslim tarihi: 30 Aralık 2026. Gerçek katkı dağılımı ekipçe teyit edilmelidir.

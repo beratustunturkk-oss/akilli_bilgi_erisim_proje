@@ -13,7 +13,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -m venv .venv
+      - run: .venv/bin/python -m pip install -r requirements.txt
       - run: node --test tests/*.test.js
-      - run: python -m unittest discover -s tests
+      - run: .venv/bin/python -m unittest discover -s tests
       - run: node experiments/cranfield.js --save
       - run: node experiments/verify.js
+      - run: node experiments/length.js
